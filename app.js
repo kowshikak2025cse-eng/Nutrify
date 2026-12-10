@@ -11,6 +11,9 @@ const trackRoutes = require('./routes/trackRoutes');
 // Creating server
 const app = express();
 
+// Trust Render's proxy so express-rate-limit can read the real client IP
+app.set('trust proxy', 1);
+
 // CORS — allow same-origin in production; allow localhost in development
 const allowedOrigins = process.env.CLIENT_ORIGIN
   ? [process.env.CLIENT_ORIGIN]
