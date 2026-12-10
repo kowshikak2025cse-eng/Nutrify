@@ -35,7 +35,14 @@ const Login=async(req,res)=>{
             bcrypt.compare(userCred.password,data.password,(err,success)=>{
                 if(success)
                 {
+                    if(!process.env.secret_key){
+                        return res.status(500).send({"message":"Server configuration error: secret_key missing"})
+                    }
                     jwt.sign({id:data._id,role:data.role,email:data.email},process.env.secret_key,(err,token)=>{
+                        if(err){
+                            console.error("JWT sign error:",err.message)
+                            return res.status(500).send({"message":"Token generation failed","error":err.message})
+                        }
                         if(token)
                         {
                             res.send({"message":"User login success","Token":token})
