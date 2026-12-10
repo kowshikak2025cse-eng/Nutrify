@@ -1,7 +1,14 @@
 import axios from 'axios';
 
+// In production the frontend is served by the same Express server,
+// so API calls use a relative path. In local dev, VITE_API_URL points
+// to the running backend (http://localhost:3000).
+const baseURL = import.meta.env.VITE_API_URL
+  ? import.meta.env.VITE_API_URL + '/api'
+  : '/api';
+
 const api = axios.create({
-  baseURL: (import.meta.env.VITE_API_URL || 'http://localhost:3000') + '/api',
+  baseURL,
   headers: { 'Content-Type': 'application/json' }
 });
 

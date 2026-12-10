@@ -11,10 +11,19 @@ const trackRoutes = require('./routes/trackRoutes');
 // Creating server
 const app = express();
 
+// CORS — allow same-origin in production; allow localhost in development
+const allowedOrigins = process.env.CLIENT_ORIGIN
+  ? [process.env.CLIENT_ORIGIN]
+  : ['http://localhost:5173', 'http://localhost:3000'];
+
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true
+}));
+
 // Applying middleware and security to all routes
 app.use(express.json());
 app.use(helmet());
-app.use(cors());
 
 // API Routes
 app.use("/api/users", userRoutes);

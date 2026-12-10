@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: nutrify
+    runtime: node
+    # Render runs commands from the repo root
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Set these in the Render dashboard — do NOT commit real values here
+      - key: MONGO_URI
+        sync: false          # marks it as a secret; you set the value in the dashboard
+      - key: secret_key
+        sync: false
+      # CLIENT_ORIGIN is your Render public URL, e.g. https://nutrify.onrender.com
+      # Because frontend and backend share the same origin you can leave this
+      # unset — the CORS fallback to same-origin will work automatically.
+      # Set it only if you later split frontend/backend into separate services.
+      - key: CLIENT_ORIGIN
+        sync: false
